@@ -1,0 +1,41 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Outro Pokémon Aleatório</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <section class="intro">
+    <div class="pokeball">◉</div>
+    <h1>Um novo sorteio!</h1>
+    <p>Esta tela faz uma consulta própria e mantém seus próprios dados.</p>
+    <ion-button expand="block" (click)="buscarOutroPokemon()" [disabled]="carregando">
+      <ion-icon slot="start" name="shuffle-outline"></ion-icon>
+      Buscar Outro Pokémon
+    </ion-button>
+  </section>
+
+  <div class="status" *ngIf="carregando">
+    <ion-spinner name="crescent" color="primary"></ion-spinner>
+    <p>Buscando outro Pokémon...</p>
+  </div>
+
+  <ion-card class="pokemon-card" *ngIf="pokemon && !carregando">
+    <ion-card-content>
+      <img
+        *ngIf="pokemon.sprites.front_default; else semImagem"
+        [src]="pokemon.sprites.front_default"
+        [alt]="'Imagem de ' + nomeFormatado"
+        class="pokemon-image">
+      <ng-template #semImagem>
+        <div class="no-image">Imagem não disponível</div>
+      </ng-template>
+      <ion-card-title>{{ nomeFormatado }}</ion-card-title>
+      <p class="weight">Peso: <strong>{{ pesoKg }} kg</strong></p>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-text color="danger" *ngIf="erro">
+    <p class="error-message">{{ erro }}</p>
+  </ion-text>
+</ion-content>
